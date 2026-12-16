@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Run ASFate locally to predict microbial enrichment in activated sludge from genome assemblies or a binary KO matrix. Includes a working example and tutorials.">
+  <title>ASFate · Microbial enrichment in activated sludge</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="guide.js"></script>
+</head>
+<body id="top">
+  <a href="#main" class="skip">Skip to content</a>
+  <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v12h1"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M4 2h10l5 5v15H4zM14 2v5h5M7 12h9m-9 4h9"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="ASFate home"><img src="assets/mark.svg" alt="" width="38" height="38"><span>AS<b>Fate</b></span></a>
+      <span class="version">v0.1.0</span>
+      <nav aria-label="Guide">
+        <a href="#quickstart">Quick start</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#tutorials">Tutorials</a>
+        <a href="#results">Results</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="button dark" href="downloads/ASFate-0.1.0.zip" download><svg class="icon"><use href="#download"/></svg> Download ZIP</a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap split">
+        <div class="intro">
+          <div class="eyebrow">Genome-based prediction</div>
+          <h1>Predict microbial<br>enrichment in<br><em>activated sludge</em></h1>
+          <p>Run ASFate locally on genome FASTA files or a binary KO matrix. Get an enrichment score and a label for each genome.</p>
+          <div class="cta"><a class="button" href="#quickstart">Run the example <svg class="icon"><use href="#arrow"/></svg></a>
+          <a href="#tutorials" class="txtlink">Use your own data <svg class="icon"><use href="#arrow"/></svg></a></div>
+        </div>
+        <img class="heroart" src="assets/plant.svg" width="604" height="408" alt="A wastewater treatment tank with a magnified view of microorganisms in activated sludge.">
+      </div>
+    </section>
+    <section class="wrap block" id="quickstart">
+      <div class="sectionhead"><h2>Quick start</h2><span class="small">Python 3.10+ <i></i> No reference download needed</span></div>
+      <p>Extract the ZIP and open a terminal in the folder containing <code>pyproject.toml</code>. Try the three bundled genomes.</p>
+      <div class="split example">
+        <div class="terminal">
+          <div class="bar"><span><b aria-hidden="true">›_</b> Terminal</span></div>
+          <pre><code>python -m pip install .
+asfate self-test
+asfate predict -i examples/example_sparse_KO.tsv.gz -o demo</code></pre>
+        </div>
+        <div class="out">
+          <div class="filename"><svg class="icon"><use href="#file"/></svg> demo/predictions.tsv<a href="downloads/predictions.tsv" download aria-label="Download example predictions"><svg class="icon"><use href="#download"/></svg></a></div>
+          <table aria-label="Example predictions with scores rounded to four decimal places">
+            <thead><tr><th>Genome_ID</th><th>P_Enriched</th><th>Predicted_class</th></tr></thead>
+            <tbody>
+              <tr><td>SRR14234131.26</td><td>0.0047</td><td><span class="loss">Loss</span></td></tr>
+              <tr><td>SMAG_9384</td><td>0.9603</td><td><span class="enriched">Enriched</span></td></tr>
+              <tr><td>SRR30424995.2</td><td>0.2676</td><td><span class="uncertain">Uncertain</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="after"><p>The self-test checks 767 stored predictions. The example then writes three rows to <code>demo/predictions.tsv</code>.</p><a class="txtlink" href="#example-result">Why Uncertain? <svg class="icon"><use href="#arrow"/></svg></a></div>
+    </section>
+    <section id="workflow" class="wrap block lined">
+      <h2>How ASFate works</h2>
+      <p>Both inputs reach the same frozen model. If you already have a binary KO matrix, skip the two annotation steps.</p>
+      <a class="wide-diagram" href="assets/workflow.svg" aria-label="Open the workflow diagram at full size"><img src="assets/workflow.svg" width="1160" height="284" alt="FASTA assemblies pass through protein prediction and KO annotation. Binary matrices enter at KO alignment. Both routes use 10,117 KOs, an RBF SVM and two checks to assign the final label."></a>
+      <ol class="narrow-diagram">
+        <li><b>Genome FASTA</b> &nbsp; Prodigal or Pyrodigal predicts proteins. PyKofamSearch applies KO thresholds.</li>
+        <li><b>Binary KO matrix</b> &nbsp; Supply this directly or use the matrix from FASTA. ASFate aligns 10,117 KOs.</li>
+        <li><b>Enrichment score</b> &nbsp; The calibrated RBF SVM scores each genome.</li>
+        <li><b>Final label</b> &nbsp; Confidence and reference distance determine whether to report Loss, Enriched or Uncertain.</li>
+        <li><a href="assets/workflow.svg">View the full diagram ↗</a></li>
+      </ol>
+      <p class="fine">The model uses only KEGG Orthology (KO) presence and absence. It checks class confidence and distance to a training reference before assigning a label.</p>
+    </section>
+    <section id="tutorials" class="tint">
+      <div class="wrap block">
+        <h2>Use your own data</h2>
+        <p>Choose an input. Run the commands in the extracted ASFate folder and use a new or empty output directory each time.</p>
+        <div class="choices" aria-label="Input tutorials">
+          <a href="#matrix">KO matrix</a><a href="#assembly">Single FASTA</a><a href="#directory">Genome directory</a>
+        </div>
+        <article class="lesson" id="matrix">
+          <h3 class="fallback">KO matrix</h3>
+          <div class="split">
+            <div>
+              <h3>Prepare the matrix</h3>
+              <p>Use a tab- or comma-separated file, optionally gzipped. Give each genome a unique ID. Enter <code>1</code> for a detected KO and <code>0</code> for an assessed KO with no hit.</p>
+              <div class="out">
+                <table class="ko-table" aria-label="The first four KO columns of the example matrix">
+                  <thead><tr><th>Genome_ID</th><th>K00003</th><th>K00012</th><th>K00013</th><th>K00024</th></tr></thead>
+                  <tbody>
+                  <tr><td>SRR14234131.26</td><td>0</td><td>1</td><td>0</td><td>1</td></tr>
+                  <tr><td>SMAG_9384</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+                  <tr><td>SRR30424995.2</td><td>0</td><td>1</td><td>0</td><td>1</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="fine">First 4 of 1,405 supplied KOs. <a href="downloads/example_sparse_KO.tsv.gz" download>Download the example matrix ↓</a></p>
+            </div>
+            <div>
+              <h3>Run the predictor</h3>
+              <p>Save your file as <code>genomes_KO01.tsv</code>. If you ran the quick start, you can skip the installation line.</p>
+              <div class="terminal"><div class="bar"><span><b aria-hidden="true">›_</b>Terminal</span></div><pre><code>python -m pip install .
+asfate predict -i genomes_KO01.tsv -o matrix_results</code></pre></div>
+              <p class="fine">Open <code>matrix_results/predictions.tsv</code> for the scores and labels. Check <code>run.json</code> for the list of aligned, merged or omitted KOs.</p>
+            </div>
+          </div>
+          <details open><summary>What happens to missing or repeated KOs?</summary>
+            <p>ASFate puts columns in model order, merges repeated KOs by logical OR, ignores extra valid KO identifiers and fills omitted model KOs with zero. Omit a KO only if all genomes were screened and none had a hit. A failed annotation is missing data. Blank cells and <code>NA</code> are rejected.</p>
+            <p>To require every model KO explicitly, run the full example using <code>--strict-ko</code>. It should give the same three predictions as the quick start.</p>
+            <div class="terminal"><div class="bar"><span><b aria-hidden="true">›_</b>Terminal</span></div><pre><code>asfate predict -i examples/example_KO.tsv.gz -o full_demo --strict-ko</code></pre></div>
+          </details>
+          <details><summary>Can I put genomes in columns?</summary><p>Yes. ASFate detects transposed files. Specify <code>--orientation columns</code> when genomes are columns or <code>--orientation rows</code> when genomes are rows if detection is ambiguous.</p></details>
+        </article>
+        <article class="lesson" id="assembly">
+          <h3 class="fallback">Single FASTA</h3>
+          <div class="split">
+            <div>
+              <h3>Set up FASTA mode on Linux</h3>
+              <p>Use Python 3.11 and <code>curl</code>. Install the FASTA extra and prepare KOfam once in a new directory. The compressed downloads total about 3.1 GB.</p>
+              <div class="terminal"><div class="bar"><span><b aria-hidden="true">›_</b>One-time setup</span></div><pre><code>python -m pip install '.[fasta]'
+bash scripts/prepare_reference.sh ./asfate_reference</code></pre></div>
+              <p class="fine">Already prepared the reference? Skip this step. Point <code>ASFATE_DB</code> to its location in each new shell.</p>
+            </div>
+            <div>
+              <h3>Predict one genome</h3>
+              <p>Save all contigs of one assembled nucleotide genome in <code>isolate.fasta</code>. Replace this example path with your own assembly. No FASTA file is bundled.</p>
+              <div class="terminal"><div class="bar"><span><b aria-hidden="true">›_</b>Prediction</span></div><pre><code>export ASFATE_DB="$PWD/asfate_reference"
+asfate check-db --strict-db
+asfate predict -i isolate.fasta -o isolate_results -t 8 --strict-db</code></pre></div>
+              <p class="fine">Read <code>isolate_results/predictions.tsv</code>. The <code>-t</code> setting controls the number of search threads.</p>
+            </div>
+          </div>
+          <details><summary>Assembly requirements and gene calling</summary>
+            <p>Use <code>.fasta</code>, <code>.fa</code>, <code>.fna</code> or <code>.fas</code> files, optionally gzipped. Separate genomes before running ASFate. Raw reads, protein sequences and mixed assemblies are unsuitable.</p>
+            <p>ASFate uses Prodigal when available and otherwise uses Pyrodigal. To reproduce the original caller, install Prodigal on your PATH and add <code>--gene-caller prodigal</code>. Check the recorded caller in <code>run.json</code> and review the counts in <code>genome_qc.tsv</code>.</p>
+          </details>
+          <details><summary>Prepare a reference from local KOfam archives</summary>
+            <p>Place the 2025-08-01 KO list and profiles in <code>base/</code> and the 2026-10-01 profiles in <code>updates/</code>. The latter supply K10944 and K28504. Use this command in place of the download helper.</p>
+            <div class="terminal"><div class="bar"><span><b aria-hidden="true">›_</b>Terminal</span></div><pre><code>asfate prepare-db --ko-list base/ko_list.gz --profiles base/profiles.tar.gz --updates updates/profiles.tar.gz -o asfate_reference</code></pre></div>
+          </details>
+          <details><summary>Repeat prediction from the aligned matrix</summary><p>Reuse the saved binary profiles to check that both input modes give the same calls. This step skips protein prediction and KO annotation.</p>
+            <div class="terminal"><div class="bar"><span><b aria-hidden="true">›_</b>Terminal</span></div><pre><code>asfate predict -i isolate_results/KO_matrix.tsv.gz -o replay --strict-ko</code></pre></div>
+          </details>
+        </article>
+        <article class="lesson" id="directory">
+          <h3 class="fallback">Genome directory</h3>
+          <div class="split">
+            <div>
+              <h3>Set up FASTA mode on Linux</h3>
+              <p>Use Python 3.11 and <code>curl</code>. Install the FASTA extra and prepare KOfam once in a new directory. The compressed downloads total about 3.1 GB.</p>
+              <div class="terminal"><div class="bar"><span><b aria-hidden="true">›_</b>One-time setup</span></div><pre><code>python -m pip install '.[fasta]'
+bash scripts/prepare_reference.sh ./asfate_reference</code></pre></div>
+              <p class="fine">Already prepared the reference? Skip this step. Point <code>ASFATE_DB</code> to its location in each new shell.</p>
+            </div>
+            <div>
+              <h3>Run a batch of genomes</h3>
+              <p>Place one assembly per file directly in <code>genomes/</code>. Use unique filenames. ASFate skips subfolders and uses each filename stem as the genome ID.</p>
+              <div class="terminal"><div class="bar"><span><b aria-hidden="true">›_</b>Prediction</span></div><pre><code>export ASFATE_DB="$PWD/asfate_reference"
+asfate check-db --strict-db
+asfate predict -i genomes/ -o batch_results -t 16 --strict-db</code></pre></div>
+              <p class="fine">Read <code>batch_results/predictions.tsv</code>. The <code>-t</code> setting controls the number of search threads.</p>
+            </div>
+          </div>
+          <details><summary>Assembly requirements and gene calling</summary>
+            <p>Use <code>.fasta</code>, <code>.fa</code>, <code>.fna</code> or <code>.fas</code> files, optionally gzipped. Separate genomes before running ASFate. Raw reads, protein sequences and mixed assemblies are unsuitable.</p>
+            <p>ASFate uses Prodigal when available and otherwise uses Pyrodigal. To reproduce the original caller, install Prodigal on your PATH and add <code>--gene-caller prodigal</code>. Check the recorded caller in <code>run.json</code> and review the counts in <code>genome_qc.tsv</code>.</p>
+          </details>
+          <details><summary>Prepare a reference from local KOfam archives</summary>
+            <p>Place the 2025-08-01 KO list and profiles in <code>base/</code> and the 2026-10-01 profiles in <code>updates/</code>. The latter supply K10944 and K28504. Use this command in place of the download helper.</p>
+            <div class="terminal"><div class="bar"><span><b aria-hidden="true">›_</b>Terminal</span></div><pre><code>asfate prepare-db --ko-list base/ko_list.gz --profiles base/profiles.tar.gz --updates updates/profiles.tar.gz -o asfate_reference</code></pre></div>
+          </details>
+          <details><summary>Repeat prediction from the aligned matrix</summary><p>Reuse the saved binary profiles to check that both input modes give the same calls. This step skips protein prediction and KO annotation.</p>
+            <div class="terminal"><div class="bar"><span><b aria-hidden="true">›_</b>Terminal</span></div><pre><code>asfate predict -i batch_results/KO_matrix.tsv.gz -o replay --strict-ko</code></pre></div>
+          </details>
+        </article>
+      </div>
+    </section>
+    <section id="results" class="wrap block">
+      <h2>Read the results</h2>
+      <p>Use <code>Predicted_class</code> for screening. The score <code>P_Enriched</code> gives the model’s support for Enriched. Each call must pass two checks.</p>
+      <div class="checks split">
+        <div><h3>1. Class confidence</h3><p>At a score of 0.5 or above, the provisional label is Enriched. Below 0.5 it is Loss. Confidence equals the score for Enriched and one minus the score for Loss. It must reach <strong>0.80</strong>.</p></div>
+        <div><h3>2. Reference distance</h3><p>ASFate compares the KO profile with the closest training genome in the provisional class. The Jaccard distance must be at most <strong>0.5836</strong> for Enriched or <strong>0.5931</strong> for Loss. The model uses unrounded cutoffs.</p></div>
+      </div>
+      <div id="example-result">
+        <h3>Why did this genome receive its label?</h3>
+        <p>Choose a row from the quick start. Either failed check gives <strong>Uncertain</strong>.</p>
+        <div class="explore">
+          <div class="pick" role="group" aria-label="Choose an example genome">
+            <button type="button" aria-pressed="false" data-idx="0">SRR14234131.26<span class="loss">Loss</span></button>
+            <button type="button" aria-pressed="false" data-idx="1">SMAG_9384<span class="enriched">Enriched</span></button>
+            <button type="button" aria-pressed="true" data-idx="2">SRR30424995.2<span class="uncertain">Uncertain</span></button>
+          </div>
+          <div class="readout" aria-live="polite" aria-atomic="true">
+            <div class="gauge"><div><b>Class confidence</b><span>0.7324 &lt; 0.8000 · Fail</span></div><div class="track" style="--value:73.24%;--limit:80%" aria-hidden="true"></div></div>
+            <div class="gauge good"><div><b>Jaccard distance</b><span>0.3031 ≤ 0.5931 · Pass</span></div><div class="track" style="--value:30.31%;--limit:59.31%" aria-hidden="true"></div></div>
+            <p>With a score of 0.2676, this genome leans toward Loss. Its reference is close enough, but its confidence of 0.7324 falls below 0.80.</p>
+          </div>
+        </div>
+        <div class="note"><span>Black ticks show the cutoffs on a 0–1 scale. Values are rounded.</span><a href="downloads/prediction_details.tsv" download>Download prediction details ↓</a></div>
+      </div>
+      <h3>Output files</h3>
+      <dl class="files">
+        <dt>predictions.tsv</dt><dd>Genome ID, Enriched score and final class. Start here.</dd>
+        <dt>prediction_details.tsv</dt><dd>Provisional label, class confidence, nearest reference distances, screening flags and model version.</dd>
+        <dt>KO_matrix.tsv.gz</dt><dd>Binary matrix in the exact order used by the model. Reuse it with <code>--strict-ko</code>.</dd>
+        <dt>run.json</dt><dd>Input format, feature alignment, reference information and checksums.</dd>
+        <dt>genome_qc.tsv</dt><dd>Contig, protein and KO counts plus file checksums for FASTA input only.</dd>
+      </dl>
+    </section>
+    <section class="wrap block lined" id="faq">
+      <h2>Frequently asked questions</h2>
+      <details open><summary>Does an Enriched call guarantee enrichment at my plant?</summary>
+        <p>No. ASFate estimates a genome-level tendency from KO content. An Enriched call suggests relative enrichment in activated sludge compared with influent. A Loss call reflects a tendency toward nondetection in sludge. These predictions cannot establish cell death, activity or treatment performance at an individual plant.</p>
+      </details>
+      <details><summary>Why do Hard_class_0p5 and Predicted_class differ?</summary><p><code>Hard_class_0p5</code> uses a 0.5 split for diagnostics. <code>Predicted_class</code> applies both checks. In <code>prediction_details.tsv</code>, a value of 1 in <code>Low_probability</code> or <code>Outside_reference_distance</code> explains an Uncertain call. The model trains on two classes and withholds a decision when either check fails.</p></details>
+      <details><summary>Which model is included?</summary><p>Release 0.1.0 contains model 2026.12.05.1, the 154-plant model trained on 3,069 metagenome-assembled genomes (MAGs). It uses a calibrated radial basis function support vector machine (RBF SVM). The separate model developed on 134 plants for a 20-plant validation has its own performance estimates.</p></details>
+      <details><summary>How was the implementation checked?</summary><p>The self-test replays 767 stored KO profiles. A separate Linux run took 100 assemblies selected by their previous predictions (34 Enriched, 33 Loss and 33 Uncertain). All 1,011,700 KO entries and all 100 final labels matched the earlier results. This measures reproducibility. It does not estimate performance on new genomes.</p><p><a href="downloads/replay_summary.tsv" download>Download the class-level comparison ↓</a></p></details>
+      <details><summary>What if the command fails?</summary><p>If the shell cannot find <code>asfate</code>, use <code>python -m asfate</code> with the Python environment you used for installation. For an existing results folder, give <code>-o</code> a new path. For a reference error, confirm that <code>ASFATE_DB</code> points to the prepared reference directory and rerun <code>asfate check-db --strict-db</code>.</p></details>
+      <details><summary>Where do the files go?</summary><p>Prediction runs on your computer. Your files stay local. The optional setup script downloads reference archives from the KOfam provider for FASTA mode. The KO matrix workflow needs no reference download.</p></details>
+    </section>
+  </main>
+  <footer><div class="wrap"><span>ASFate 0.1.0 &nbsp; · &nbsp; Model 2026.12.05.1</span><a href="https://github.com/sulfurlab/ASFate">Source on GitHub ↗</a><a href="#top">Back to top ↑</a></div></footer>
+
+</body>
+</html>
