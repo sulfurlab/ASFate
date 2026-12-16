@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "asfate"
+version = "0.1.0"
+description = "Predict activated sludge enrichment tendency from microbial assemblies or binary KO profiles"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24,<3"]
+
+[project.optional-dependencies]
+fasta = ["pykofamsearch==2026.7.21", "pyhmmer==0.10.15", "pyrodigal==3.7.1"]
+
+[project.scripts]
+asfate = "asfate.cli:main"
+
+[tool.setuptools]
+packages = ["asfate"]
+include-package-data = false
+
+[tool.setuptools.package-data]
+asfate = ["KO_order.txt", "model.npz", "model_info.json", "tests/validation_KO.tsv.gz", "tests/validation_expected.tsv"]
