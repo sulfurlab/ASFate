@@ -1,0 +1,4 @@
+Original	N	FASTA_Enriched	FASTA_Loss	FASTA_Uncertain	Matching_class	Matching_KO_profiles	Changed_KO_cells	Max_abs_score_difference
+Enriched	34	34	0	0	34	34	0	1.3655743202889425e-13
+Loss	33	0	33	0	33	33	0	8.293365993949919e-14
+Uncertain	33	0	0	33	33	33	0	4.207467707573187e-13
