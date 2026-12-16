@@ -1,0 +1,46 @@
+{
+  "application": "INF-AS arbitrary-genome binary-KO matrix predictor",
+  "version": "2026.12.05.1",
+  "source_registry": "CURRENT_MAG_MODEL_154.json",
+  "source_checkpoint": "outputs/Figure4_prediction_154_WWTP_20261122/01_primary/ko_calibrated.joblib",
+  "source_checkpoint_sha256": "58bbdfe36b19da2e800bdfcf8275c6ec93b9838a0c9b40c677bc0967f9122332",
+  "model": "154-WWTP KEGG-only calibrated balanced RBF SVM",
+  "C": 5,
+  "gamma": 0.0011693497643015455,
+  "gamma_policy": "scale estimated in original training fit; never recomputed on user data",
+  "calibration": "Original training-only five-fold sigmoid, ensemble=False; coefficients exported without refitting",
+  "cohort_MAGs": 9811,
+  "training_MAGs": 3069,
+  "validation_MAGs": 767,
+  "training_WWTPs": 154,
+  "KO_features": 10117,
+  "support_vectors": 1236,
+  "classes": [
+    "Loss",
+    "Enriched"
+  ],
+  "hard_threshold": 0.5,
+  "screen_minimum_class_probability": 0.8,
+  "distance_cutoffs": {
+    "Loss": 0.5930966666098134,
+    "Enriched": 0.5835879173334615
+  },
+  "cutoffs_definition": "Class-specific 95th percentile of nearest same-class reference KO-Jaccard, excluding the entire original training CV fold",
+  "input_semantics": "User confirmed 2026-12-05: binary KO annotation is complete, omitted KO columns mean undetected and are filled with zero; explicit NA is an error",
+  "empirical_label_definition": "At least three INF-eligible plants (mean INF>0.0001%); strict >50% plant vote: measured AS=0 versus AS/INF>1. Detected non-enriched excluded from binary training.",
+  "interpretation": "Genome-level enrichment or attenuation tendency, not a local WWTP fate, absolute biomass growth, death, survival without input or causal mechanism. Confidence/domain screening is exploratory, not formal error/OOD control. Matched training profiles are fitted predictions, not validation.",
+  "runtime_dependencies": [
+    "Python>=3.9",
+    "numpy>=1.24,<3"
+  ],
+  "no_annotation_or_retraining": true,
+  "unknown_genome_IDs_accepted": true,
+  "assets_sha256": {
+    "model.npz": "72a6f7871f846b358c8cfd519d16d3b7a72b3c13fc30cd67d6eebf409039a302",
+    "KO_order.txt": "62fea8b3090a9db048d49d286f09236e86cb702573f2742139f9277bfdcc0775"
+  },
+  "self_test_sha256": {
+    "validation_expected.tsv": "e9e44775628de1e0cc795f506ccb6242fe330a59056014e426f3abc547be1269",
+    "validation_KO.tsv.gz": "deee2b700f3a29a809dc42d36777db811d52421ad235d608ae2bc244eb0ec4c3"
+  }
+}
