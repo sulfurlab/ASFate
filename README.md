@@ -1,6 +1,6 @@
 ![ASFate — Predict microbial enrichment in activated sludge from genome FASTA files or a KO presence–absence matrix](docs/assets/banner.svg)
 
-**ASFate 0.1.0** is a local command-line tool for screening microbial genomes. It reports an enrichment score and one of three labels per genome — **Enriched**, **Loss** or **Uncertain**. You can start from an assembled genome, a folder of assemblies, or a binary matrix of KEGG Orthology (KO) annotations.
+**ASFate** is a computational pipeline developed to predict microbial enrichment potential in activated sludge (AS) from genome-encoded functional profiles. It enables large-scale screening of microbial genomic resources before experimental inoculation, facilitating candidate selection for bioaugmentation and synthetic community assembly.
 
 **[Interactive guide](https://sulfurlab.github.io/ASFate/)** · [Download v0.1.0](https://github.com/sulfurlab/ASFate/raw/refs/heads/main/docs/downloads/ASFate-0.1.0.zip) · [Quick start](#quick-start) · [Workflow](#workflow) · [KO matrix](#ko-matrix) · [Genome FASTA](#genome-fasta) · [Results](#results) · [Verification](#verification) · [Model details](MODEL.md)
 
