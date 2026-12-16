@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="284" viewBox="0 0 1160 284" role="img" aria-labelledby="title desc">
+<title id="title">ASFate workflow</title>
+<desc id="desc">FASTA genomes go through protein prediction and KO annotation. A binary KO matrix can enter directly. ASFate aligns 10,117 KOs, calculates the RBF SVM score and checks confidence and reference distance.</desc>
+<defs>
+ <marker id="head" viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#547784"/></marker>
+</defs>
+<rect width="1160" height="284" fill="white" rx="9"/>
+<g stroke="#547784" stroke-width="2.6" fill="none" marker-end="url(#head)">
+ <path d="M133 53h78"/><path d="M332 53h78"/>
+ <path d="M531 53h41q18 0 18 18v34q0 18 18 18h23"/>
+ <path d="M133 202h439q18 0 18-18v-31q0-18 18-18h23"/>
+ <path d="M760 129h61"/><path d="M953 129h55"/>
+</g>
+<g stroke="#254d61" stroke-width="2.5" stroke-linejoin="round">
+ <path d="M50 15h35l18 18v57H50z" fill="#edf6f9"/><path d="M85 15v18h18" fill="#bcd9df"/>
+ <path d="M60 28l7 4-7 4M73 32h5" fill="none"/>
+ <path d="M63 44c0 18 26 15 26 37M89 44c0 18-26 15-26 37" stroke="#087e79" stroke-width="3.6" fill="none"/>
+ <path d="M68 48h16M72 55h8M72 70h8M68 77h16" stroke="#e17c52"/>
+ <rect x="40" y="174" width="73" height="57" fill="white" rx="4"/>
+</g>
+<rect x="47" y="181" width="13" height="13" rx="2" fill="#dce9ec"/><rect x="62" y="181" width="13" height="13" rx="2" fill="#108780"/><rect x="77" y="181" width="13" height="13" rx="2" fill="#dce9ec"/><rect x="92" y="181" width="13" height="13" rx="2" fill="#dce9ec"/><rect x="47" y="196" width="13" height="13" rx="2" fill="#108780"/><rect x="62" y="196" width="13" height="13" rx="2" fill="#108780"/><rect x="77" y="196" width="13" height="13" rx="2" fill="#108780"/><rect x="92" y="196" width="13" height="13" rx="2" fill="#dce9ec"/><rect x="47" y="211" width="13" height="13" rx="2" fill="#108780"/><rect x="62" y="211" width="13" height="13" rx="2" fill="#dce9ec"/><rect x="77" y="211" width="13" height="13" rx="2" fill="#dce9ec"/><rect x="92" y="211" width="13" height="13" rx="2" fill="#108780"/>
+<g transform="translate(233 50)"><polyline points="0,0 15,-21 38,-12 55,-27 76,-12 69,11 46,13 29,30 7,23" stroke="#476678" stroke-width="4" stroke-linejoin="round" fill="none"/><circle cx="0" cy="0" r="8" fill="#087e79"/><circle cx="15" cy="-21" r="8" fill="#4db5a9"/><circle cx="38" cy="-12" r="8" fill="#f3b873"/><circle cx="55" cy="-27" r="8" fill="#de704c"/><circle cx="76" cy="-12" r="8" fill="#395a80"/><circle cx="69" cy="11" r="8" fill="#087e79"/><circle cx="46" cy="13" r="8" fill="#4db5a9"/><circle cx="29" cy="30" r="8" fill="#f3b873"/><circle cx="7" cy="23" r="8" fill="#de704c"/></g>
+<g stroke="#437882" stroke-width="2.5" fill="none"><path d="M436 31h49v43h18M436 31v43h37M436 74l49-43"/></g>
+<rect x="421" y="20" width="30" height="21" rx="6" fill="#087e79"/>
+<rect x="467" y="21" width="39" height="20" rx="6" fill="#6997b4"/>
+<circle cx="436" cy="74" r="10" fill="#e47d50"/><circle cx="484" cy="74" r="10" fill="#087e79"/><circle cx="462" cy="51" r="8" fill="#395a80"/>
+<rect x="653" y="90" width="14" height="14" rx="2" fill="#dce9ec"/><rect x="669" y="90" width="14" height="14" rx="2" fill="#108780"/><rect x="685" y="90" width="14" height="14" rx="2" fill="#dce9ec"/><rect x="701" y="90" width="14" height="14" rx="2" fill="#dce9ec"/><rect x="717" y="90" width="14" height="14" rx="2" fill="#108780"/><rect x="733" y="90" width="14" height="14" rx="2" fill="#108780"/><rect x="653" y="106" width="14" height="14" rx="2" fill="#108780"/><rect x="669" y="106" width="14" height="14" rx="2" fill="#108780"/><rect x="685" y="106" width="14" height="14" rx="2" fill="#108780"/><rect x="701" y="106" width="14" height="14" rx="2" fill="#dce9ec"/><rect x="717" y="106" width="14" height="14" rx="2" fill="#e78655"/><rect x="733" y="106" width="14" height="14" rx="2" fill="#dce9ec"/><rect x="653" y="122" width="14" height="14" rx="2" fill="#dce9ec"/><rect x="669" y="122" width="14" height="14" rx="2" fill="#108780"/><rect x="685" y="122" width="14" height="14" rx="2" fill="#dce9ec"/><rect x="701" y="122" width="14" height="14" rx="2" fill="#108780"/><rect x="717" y="122" width="14" height="14" rx="2" fill="#dce9ec"/><rect x="733" y="122" width="14" height="14" rx="2" fill="#dce9ec"/><rect x="653" y="138" width="14" height="14" rx="2" fill="#dce9ec"/><rect x="669" y="138" width="14" height="14" rx="2" fill="#dce9ec"/><rect x="685" y="138" width="14" height="14" rx="2" fill="#dce9ec"/><rect x="701" y="138" width="14" height="14" rx="2" fill="#108780"/><rect x="717" y="138" width="14" height="14" rx="2" fill="#dce9ec"/><rect x="733" y="138" width="14" height="14" rx="2" fill="#dce9ec"/><rect x="653" y="154" width="14" height="14" rx="2" fill="#436781"/><rect x="669" y="154" width="14" height="14" rx="2" fill="#dce9ec"/><rect x="685" y="154" width="14" height="14" rx="2" fill="#dce9ec"/><rect x="701" y="154" width="14" height="14" rx="2" fill="#dce9ec"/><rect x="717" y="154" width="14" height="14" rx="2" fill="#dce9ec"/><rect x="733" y="154" width="14" height="14" rx="2" fill="#108780"/>
+<g><path d="M845 171h93M845 171V85" stroke="#52737f" stroke-width="2.5" fill="none"/>
+ <path d="M852 154q54-5 56-66" stroke="#143f51" stroke-width="2.5" fill="none"/>
+ <path d="M852 143q44-6 45-55M852 164q64-6 67-76" stroke="#8ba9b2" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>
+ <circle cx="859" cy="109" r="4.9" fill="#395a80"/><circle cx="866" cy="132" r="4.9" fill="#395a80"/><circle cx="885" cy="119" r="4.9" fill="#395a80"/><circle cx="879" cy="95" r="4.9" fill="#395a80"/><circle cx="897" cy="93" r="4.9" fill="#395a80"/><circle cx="918" cy="129" r="4.9" fill="#e26d4d"/><circle cx="913" cy="152" r="4.9" fill="#e26d4d"/><circle cx="897" cy="160" r="4.9" fill="#e26d4d"/><circle cx="932" cy="151" r="4.9" fill="#e26d4d"/><circle cx="933" cy="114" r="4.9" fill="#e26d4d"/></g>
+<g font-family="Segoe UI, Arial, sans-serif" text-anchor="middle" fill="#123849" font-size="18" font-weight="600">
+ <text x="77" y="118">Genome FASTA</text><text x="77" y="259">Binary KO matrix</text>
+ <text x="271" y="118">Protein prediction</text><text x="469" y="118">KO annotation</text>
+ <text x="700" y="203">10,117 KOs</text><text x="891" y="203">RBF SVM</text><text x="1078" y="203">Final label</text>
+ <g font-size="15" font-weight="400" fill="#446575">
+ <text x="271" y="141">Prodigal or Pyrodigal</text><text x="469" y="141">PyKofamSearch</text><text x="700" y="226">In model order</text>
+ <text x="891" y="226">Calibrated score</text><text x="1078" y="226">After both checks</text>
+ </g>
+ <g font-size="17" text-anchor="start">
+ <circle cx="1038" cy="98" r="6" fill="#395a80"/><text x="1055" y="104" fill="#395a80">Loss</text>
+ <circle cx="1038" cy="129" r="6" fill="#df7051"/><text x="1055" y="135" fill="#b8492c">Enriched</text>
+ <circle cx="1038" cy="160" r="6" fill="#94a5b2"/><text x="1055" y="166" fill="#667886">Uncertain</text>
+ </g>
+</g></svg>
